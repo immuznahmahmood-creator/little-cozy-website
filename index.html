@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Cozy (@little_cozy_123) — Home-Brewed Iced Coffee &amp; Event Catering</title>
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="tailwind.css" />
+  <!-- Google Fonts: Fredoka (cozy rounded display matching logo), Fraunces (editorial serif), Plus Jakarta Sans (clean UI) -->
+
+
+
+
+
+
+  <style>
+    /* Subtle linen-paper texture inspired by Little Cozy's menu & announcement flyers */
+    .linen-surface {
+      background-color: #FAF5EE;
+      background-image:
+        radial-gradient(rgba(78, 47, 30, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(182, 120, 60, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+    }
+  </style>
+</head>
+<body class="linen-surface text-espresso font-sans antialiased selection:bg-cozyYellowDark selection:text-espresso pb-24">
+
+  <!-- =========================================================
+       OWNER QUICK-SETTINGS BAR (Customizable WhatsApp & Delivery)
+       ========================================================= -->
+  <div class="bg-espressoDeep text-cozyYellow text-xs py-2 px-4 border-b border-espresso">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-cozyYellow animate-pulse"></span>
+        <span><strong>Little Cozy Owner Bar:</strong> Add your WhatsApp number &amp; delivery fee anytime.</span>
+      </div>
+      <button type="button" onclick="openSettingsModal()" class="bg-cozyYellow hover:bg-cozyYellowDark text-espresso font-bold px-3 py-1 rounded-full transition cursor-pointer">
+        ⚙️ Shop Settings
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY HEADER NAVIGATION
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-caramelLight/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-18 py-2.5 flex items-center justify-between">
+      <!-- Brand Logo & Name -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full bg-cozyYellow border-2 border-espresso/20 shadow-sm overflow-hidden flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+          <img
+            src="image_d48be7.png"
+            alt="Little Cozy Logo"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden w-full h-full items-center justify-center bg-cozyYellow text-espresso font-display font-bold text-xs text-center leading-tight p-1">
+            LITTLE COZY
+          </div>
+        </div>
+        <div>
+          <span class="font-display font-bold text-xl sm:text-2xl tracking-wide text-espresso block leading-none">
+            LITTLE COZY
+          </span>
+          <span class="text-xs font-semibold text-caramel tracking-tight">
+            @little_cozy_123
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-espresso/80">
+        <a href="#signature" class="hover:text-espresso transition">Signature Latte</a>
+        <a href="#menu" class="hover:text-espresso transition">Iced Menu</a>
+        <a href="#catering" class="hover:text-espresso transition">Event Catering</a>
+        <a href="#flyers" class="hover:text-espresso transition">Flyers &amp; Promise</a>
+      </nav>
+
+      <!-- Header Cart Button -->
+      <button type="button" onclick="openCheckoutModal()" class="inline-flex items-center gap-2 bg-espresso hover:bg-espressoDeep text-cozyYellow text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer">
+        <span>🧋 Your Cup</span>
+        <span id="header-cart-badge" class="bg-cozyYellow text-espresso text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       1. HERO SECTION (Logo, Marbled Spanish Latte Photo, Direct CTAs)
+       ========================================================= -->
+  <section class="relative overflow-hidden pt-8 pb-14 sm:pt-14 sm:pb-20 px-4 sm:px-6">
+    <!-- Warm Pastel Blobs -->
+    <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-cozyYellow/80 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-48 -left-24 w-64 h-64 rounded-full bg-caramelLight/40 blur-3xl"></div>
+
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+      <!-- Left Column -->
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 bg-cozyYellow border border-caramelLight px-4 py-1.5 rounded-full text-xs font-bold text-espresso shadow-xs mb-5">
+          <span>🧊 Freshly Brewed in Our Home Kitchen</span>
+          <span>•</span>
+          <span id="hero-delivery-badge">Local Town Delivery</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso leading-[1.1] tracking-tight mb-4">
+          Cozy Sips,
+          <span class="block text-caramel mt-1">Chilled to Perfection.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-espresso/80 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-7">
+          Welcome to <strong>Little Cozy</strong> (<a href="https://instagram.com/little_cozy_123" target="_blank" rel="noopener noreferrer" class="underline decoration-caramel font-semibold hover:text-caramel">@little_cozy_123</a>) — home of our viral marbled <strong>Iced Spanish Latte</strong>, handcrafted iced coffees, and hygienic homemade catering for your intimate gatherings.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+          <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-espresso hover:bg-espressoDeep text-cozyYellow font-bold px-7 py-4 rounded-2xl shadow-cozy-lg transition">
+            <span>🧋 Explore Iced Menu</span>
+          </a>
+          <a href="#catering" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cozyYellow hover:bg-cozyYellowDark text-espresso font-bold px-7 py-4 rounded-2xl border-2 border-espresso/15 transition">
+            <span>🕯️ Book Event Catering</span>
+          </a>
+        </div>
+
+        <!-- Micro Trust Highlights -->
+        <div class="mt-8 pt-6 border-t border-caramelLight flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-espresso/80">
+          <span>✨ 100% Hygienic Home Setup</span>
+          <span>🧊 Brewed Fresh After You Order</span>
+          <span>🎉 Bridal Showers &amp; Brunches</span>
+        </div>
+      </div>
+
+      <!-- Right Column: Real Marbled Spanish Iced Latte Photo + Floating Logo Stamp -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-full max-w-sm">
+          <!-- Floating Brand Sticker Badge -->
+          <div class="absolute -top-5 -left-4 z-20 w-24 h-24 rounded-full bg-cozyYellow border-4 border-cream shadow-cozy-lg overflow-hidden">
+            <img
+              src="image_d48be7.png"
+              alt="Little Cozy Brand Badge"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'"
+            />
+          </div>
+
+          <!-- Real Product Photo Card -->
+          <div class="bg-cream rounded-[2rem] p-3.5 border-2 border-caramelLight shadow-cozy-lg">
+            <div class="relative rounded-[1.5rem] overflow-hidden aspect-[4/5] bg-linen">
+              <img
+                src="image_d49406.jpg"
+                alt="Little Cozy Signature Marbled Iced Spanish Latte"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <!-- Graceful Illustrated Fallback if local image file isn't resolved -->
+              <div class="hidden w-full h-full flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-cozyYellow to-caramelLight">
+                <span class="text-6xl mb-3">🧋</span>
+                <p class="font-display font-bold text-xl text-espresso">Iced Spanish Latte</p>
+                <p class="text-xs text-espresso/75 mt-1">Marbled Espresso &amp; Condensed Milk</p>
+              </div>
+
+              <!-- Price & Tag Overlay -->
+              <div class="absolute bottom-3 left-3 right-3 bg-cream/95 backdrop-blur-md rounded-2xl p-3.5 border border-caramelLight shadow-sm flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-caramel block">🏆 #1 Best-Seller</span>
+                  <h2 class="font-display font-bold text-base text-espresso">Iced Spanish Latte</h2>
+                </div>
+                <span class="bg-cozyYellow text-espresso font-display font-bold text-base px-3 py-1 rounded-xl border border-caramelLight">
+                  Rs. 500/-
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. SIGNATURE DRINK SPOTLIGHT & CUSTOMIZER
+       ========================================================= -->
+  <section id="signature" class="py-14 sm:py-20 px-4 sm:px-6 bg-cozyYellow/45 border-y border-caramelLight">
+    <div class="max-w-5xl mx-auto">
+      <div class="bg-cream rounded-3xl p-6 sm:p-10 border-2 border-caramelLight shadow-cozy grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Story -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="inline-flex items-center gap-2 bg-espresso text-cozyYellow text-xs font-bold px-3.5 py-1 rounded-full">
+            <span>⭐ Our Town Favorite</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-espresso leading-tight">
+            Why Everyone Loves Our Iced Spanish Latte
+          </h2>
+          <p class="text-sm sm:text-base text-espresso/80 leading-relaxed">
+            Every single repeat customer in town started right here. We layer rich, freshly pulled espresso over sweet, velvety condensed milk and chilled fresh milk—creating that signature golden-brown marble swirl you see in our cup!
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div class="bg-linen p-3.5 rounded-2xl border border-caramelLight/80">
+              <span class="text-lg block mb-1">🥛</span>
+              <h3 class="font-bold text-sm text-espresso">Creamy Condensed Base</h3>
+              <p class="text-xs text-espresso/70 mt-0.5">Smooth, balanced sweetness without tasting watery.</p>
+            </div>
+            <div class="bg-linen p-3.5 rounded-2xl border border-caramelLight/80">
+              <span class="text-lg block mb-1">☕</span>
+              <h3 class="font-bold text-sm text-espresso">Freshly Brewed Shot</h3>
+              <p class="text-xs text-espresso/70 mt-0.5">Pulled only after your order comes in.</p>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button type="button" onclick="openDrinkCustomizer('spanish-latte')" class="w-full sm:w-auto bg-espresso hover:bg-espressoDeep text-cozyYellow font-bold px-6 py-3.5 rounded-2xl shadow-cozy transition cursor-pointer">
+              + Customize &amp; Add Spanish Latte (Rs. 500/-)
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Visual Highlight -->
+        <div class="lg:col-span-6">
+          <div class="bg-linen rounded-3xl p-5 sm:p-6 border border-caramelLight space-y-4">
+            <div class="flex items-center justify-between border-b border-caramelLight pb-3">
+              <span class="font-display font-bold text-lg text-espresso">Quick-Order Spanish Latte</span>
+              <span class="font-display font-bold text-lg text-caramel">Rs. 500/-</span>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center justify-between bg-cream p-3 rounded-xl border border-caramelLight/70">
+                <span class="font-semibold text-espresso">Sweetness</span>
+                <select id="quick-sig-sweet" class="bg-cozyYellow/70 border border-caramelLight rounded-lg px-2.5 py-1 text-xs font-bold text-espresso focus:outline-none">
+                  <option value="Regular Sweet">Regular Sweet</option>
+                  <option value="Less Sweet">Less Sweet</option>
+                  <option value="Extra Sweet">Extra Sweet</option>
+                </select>
+              </div>
+
+              <div class="flex items-center justify-between bg-cream p-3 rounded-xl border border-caramelLight/70">
+                <span class="font-semibold text-espresso">Milk Choice</span>
+                <select id="quick-sig-milk" class="bg-cozyYellow/70 border border-caramelLight rounded-lg px-2.5 py-1 text-xs font-bold text-espresso focus:outline-none">
+                  <option value="Regular Milk">Regular Milk</option>
+                  <option value="Low-Fat Milk">Low-Fat Milk</option>
+                  <option value="Oat Milk">Oat Milk</option>
+                </select>
+              </div>
+
+              <div class="flex items-center justify-between bg-cream p-3 rounded-xl border border-caramelLight/70">
+                <span class="font-semibold text-espresso">Ice Level</span>
+                <select id="quick-sig-ice" class="bg-cozyYellow/70 border border-caramelLight rounded-lg px-2.5 py-1 text-xs font-bold text-espresso focus:outline-none">
+                  <option value="Regular Ice">Regular Ice</option>
+                  <option value="Less Ice">Less Ice</option>
+                  <option value="Extra Ice">Extra Ice</option>
+                </select>
+              </div>
+
+              <label class="flex items-center justify-between bg-cream p-3 rounded-xl border border-caramelLight/70 cursor-pointer">
+                <span class="font-semibold text-espresso">Extra Espresso Shot (+Rs. 100)</span>
+                <input type="checkbox" id="quick-sig-shot" class="w-4 h-4 accent-espresso rounded cursor-pointer" />
+              </label>
+            </div>
+
+            <button type="button" onclick="addQuickSignature()" class="w-full bg-caramel hover:bg-espresso text-white font-bold py-3.5 rounded-2xl transition shadow-sm cursor-pointer">
+              Add This Cup to My Order
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. EXACT LITTLE COZY MENU (From Your Uploaded Menu Card)
+       ========================================================= -->
+  <section id="menu" class="py-16 sm:py-24 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block bg-cozyYellow text-espresso text-xs font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full border border-caramelLight">
+          Official Menu • @little_cozy_123
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-espresso mt-3">
+          Handcrafted Iced Coffees
+        </h2>
+        <p class="text-sm sm:text-base text-espresso/75 mt-2">
+          Customize your sweetness, milk, ice level, or add an extra espresso shot (+Rs. 100) before adding to your order.
+        </p>
+      </div>
+
+      <!-- Menu Grid Rendered via JS -->
+      <div id="menu-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. SMALL EVENT CATERING & PARTY BOOKINGS (From Announcement Flyer)
+       ========================================================= -->
+  <section id="catering" class="py-16 sm:py-24 px-4 sm:px-6 bg-espresso text-cream relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-cozyYellow/10 blur-3xl"></div>
+
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+      <!-- Left Column: Announcement Details -->
+      <div class="lg:col-span-6 space-y-5">
+        <div class="inline-flex items-center gap-2 bg-cozyYellow text-espresso text-xs font-extrabold px-3.5 py-1.5 rounded-full">
+          <span>🕯️ Important Announcement</span>
+          <span>•</span>
+          <span>Now Booking Dates!</span>
+        </div>
+
+        <h2 class="font-serif italic text-3xl sm:text-4xl font-bold text-cozyYellow leading-tight">
+          Small Event Catering &amp; Intimate Gatherings
+        </h2>
+
+        <p class="text-sm sm:text-base text-cream/85 leading-relaxed">
+          Planning a <strong>bridal shower, birthday brunch, or intimate get-together?</strong> Little Cozy is officially taking catering orders for small events—offering customizable menus with hygienic homemade favorites and aesthetic presentation to make your gathering extra special!
+        </p>
+
+        <!-- Catering Favorites Highlights -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+          <div class="bg-espressoDeep/80 border border-cozyYellow/20 rounded-2xl p-4">
+            <span class="text-2xl block mb-1.5">🧀</span>
+            <h3 class="font-display font-bold text-base text-cozyYellow">Homemade Loaded Nachos</h3>
+            <p class="text-xs text-cream/75 mt-1">Crispy tortilla chips loaded with rich homemade sauces &amp; fresh toppings.</p>
+          </div>
+          <div class="bg-espressoDeep/80 border border-cozyYellow/20 rounded-2xl p-4">
+            <span class="text-2xl block mb-1.5">🧋</span>
+            <h3 class="font-display font-bold text-base text-cozyYellow">Iced Coffee Bar</h3>
+            <p class="text-xs text-cream/75 mt-1">Chilled Spanish Lattes, Tiramisu Lattes &amp; Vanilla Coffees served in aesthetic cups.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2 text-xs text-cozyYellow/90 font-semibold">
+          <span class="bg-espressoDeep px-3 py-1.5 rounded-full border border-cozyYellow/20">💐 Bridal Showers</span>
+          <span class="bg-espressoDeep px-3 py-1.5 rounded-full border border-cozyYellow/20">🎂 Birthday Brunches</span>
+          <span class="bg-espressoDeep px-3 py-1.5 rounded-full border border-cozyYellow/20">🥂 Intimate Get-Togethers</span>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Event Catering Booking Form -->
+      <div class="lg:col-span-6 bg-cream text-espresso rounded-3xl p-6 sm:p-8 border-2 border-cozyYellow shadow-cozy-lg">
+        <div class="pb-4 border-b border-caramelLight">
+          <h3 class="font-display text-2xl font-bold text-espresso">Book Your Event Date</h3>
+          <p class="text-xs text-espresso/70 mt-0.5">Send your event details directly to @little_cozy_123 via Instagram DM or WhatsApp.</p>
+        </div>
+
+        <form id="catering-form" class="space-y-3.5 mt-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold uppercase text-espresso/80 mb-1">Your Name *</label>
+              <input type="text" id="cat-name" required placeholder="e.g., Mahnoor" class="w-full px-3.5 py-2.5 rounded-xl bg-linen border border-caramelLight text-sm focus:outline-none focus:border-espresso" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-espresso/80 mb-1">Occasion *</label>
+              <select id="cat-occasion" class="w-full px-3.5 py-2.5 rounded-xl bg-linen border border-caramelLight text-sm font-semibold focus:outline-none focus:border-espresso">
+                <option value="Bridal Shower">💐 Bridal Shower</option>
+                <option value="Birthday Brunch">🎂 Birthday Brunch</option>
+                <option value="Intimate Get-Together">🥂 Intimate Get-Together</option>
+                <option value="Office / Study Meetup">📚 Study / Office Meetup</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold uppercase text-espresso/80 mb-1">Event Date *</label>
+              <input type="date" id="cat-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-linen border border-caramelLight text-sm focus:outline-none focus:border-espresso" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-espresso/80 mb-1">Estimated Guests *</label>
+              <select id="cat-guests" class="w-full px-3.5 py-2.5 rounded-xl bg-linen border border-caramelLight text-sm font-semibold focus:outline-none focus:border-espresso">
+                <option value="5 – 10 Guests">5 – 10 Guests</option>
+                <option value="10 – 20 Guests">10 – 20 Guests</option>
+                <option value="20 – 35 Guests">20 – 35 Guests</option>
+                <option value="35+ Guests">35+ Guests</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-espresso/80 mb-1.5">Menu Preferences</label>
+            <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+              <label class="flex items-center gap-2 bg-linen p-2.5 rounded-xl border border-caramelLight cursor-pointer">
+                <input type="checkbox" value="Iced Coffees" checked class="cat-menu-chk accent-espresso" />
+                <span>🧋 Iced Coffees</span>
+              </label>
+              <label class="flex items-center gap-2 bg-linen p-2.5 rounded-xl border border-caramelLight cursor-pointer">
+                <input type="checkbox" value="Loaded Nachos" checked class="cat-menu-chk accent-espresso" />
+                <span>🧀 Loaded Nachos</span>
+              </label>
+              <label class="flex items-center gap-2 bg-linen p-2.5 rounded-xl border border-caramelLight cursor-pointer">
+                <input type="checkbox" value="Aesthetic Cup Stickers" class="cat-menu-chk accent-espresso" />
+                <span>✨ Custom Setup</span>
+              </label>
+              <label class="flex items-center gap-2 bg-linen p-2.5 rounded-xl border border-caramelLight cursor-pointer">
+                <input type="checkbox" value="Custom Snacks" class="cat-menu-chk accent-espresso" />
+                <span>🥐 Extra Snacks</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+            <button type="button" onclick="submitCateringInquiry('instagram')" class="w-full bg-cozyYellow hover:bg-cozyYellowDark text-espresso font-bold py-3.5 px-4 rounded-2xl border-2 border-espresso/15 text-xs sm:text-sm transition cursor-pointer">
+              📸 Copy &amp; DM @little_cozy_123
+            </button>
+            <button type="button" onclick="submitCateringInquiry('whatsapp')" class="w-full bg-espresso hover:bg-espressoDeep text-cozyYellow font-bold py-3.5 px-4 rounded-2xl text-xs sm:text-sm transition cursor-pointer">
+              💬 Send via WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. OFFICIAL FLYERS & HYGIENIC HOME-BREWED PROMISE
+       ========================================================= -->
+  <section id="flyers" class="py-16 sm:py-24 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-caramel">Our Brand Story &amp; Flyers</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-espresso mt-2">
+          Hygienic Homemade Favorites
+        </h2>
+        <p class="text-sm sm:text-base text-espresso/75 mt-2">
+          From single afternoon pick-me-ups to intimate brunch tables, every cup and platter is prepared fresh in our home kitchen.
+        </p>
+      </div>
+
+      <!-- Uploaded Flyers Showcase -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
+        <!-- Menu Card Flyer -->
+        <div class="bg-cream rounded-3xl p-4 border-2 border-caramelLight shadow-cozy">
+          <div class="rounded-2xl overflow-hidden bg-linen aspect-[4/5]">
+            <img
+              src="image_d4972a.jpg"
+              alt="Little Cozy Official Menu Flyer"
+              class="w-full h-full object-cover"
+              onerror="this.parentElement.innerHTML='<div class=\'p-8 text-center flex flex-col justify-center h-full\'><p class=\'font-display font-bold text-xl text-espresso\'>Little Cozy Menu</p><p class=\'text-xs text-espresso/70 mt-2\'>Iced Spanish Latte 500/- • Iced Tiramisu Latte 500/- • Iced Americano 400/- • French Vanilla Latte 450/- • Classic Iced Coffee 470/-</p></div>'"
+            />
+          </div>
+          <div class="pt-3 px-1 flex items-center justify-between">
+            <span class="font-display font-bold text-sm text-espresso">Official Iced Coffee Menu</span>
+            <span class="text-xs font-semibold text-caramel">@little_cozy_123</span>
+          </div>
+        </div>
+
+        <!-- Catering Announcement Flyer -->
+        <div class="bg-cream rounded-3xl p-4 border-2 border-caramelLight shadow-cozy">
+          <div class="rounded-2xl overflow-hidden bg-linen aspect-[4/5]">
+            <img
+              src="image_d49440.jpg"
+              alt="Little Cozy Catering Announcement Flyer"
+              class="w-full h-full object-cover"
+              onerror="this.parentElement.innerHTML='<div class=\'p-8 text-center flex flex-col justify-center h-full\'><p class=\'font-display font-bold text-xl text-espresso\'>Event Catering Announcement</p><p class=\'text-xs text-espresso/70 mt-2\'>Now booking bridal showers, birthday brunches &amp; intimate get-togethers with Loaded Nachos &amp; Iced Coffees!</p></div>'"
+            />
+          </div>
+          <div class="pt-3 px-1 flex items-center justify-between">
+            <span class="font-display font-bold text-sm text-espresso">Small Event Catering Flyer</span>
+            <span class="text-xs font-semibold text-caramel">DM to Book Your Date</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Home-Brewed Promise -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-cream rounded-3xl p-6 border border-caramelLight shadow-cozy">
+          <div class="w-12 h-12 rounded-2xl bg-cozyYellow flex items-center justify-center text-2xl mb-4">🧼</div>
+          <h3 class="font-display font-bold text-lg text-espresso">100% Hygienic Kitchen</h3>
+          <p class="text-xs sm:text-sm text-espresso/75 mt-1.5 leading-relaxed">
+            Sanitized prep station, filtered crystal ice, and sealed fresh dairy used in every batch.
+          </p>
+        </div>
+        <div class="bg-cream rounded-3xl p-6 border border-caramelLight shadow-cozy">
+          <div class="w-12 h-12 rounded-2xl bg-cozyYellow flex items-center justify-center text-2xl mb-4">🧊</div>
+          <h3 class="font-display font-bold text-lg text-espresso">Chilled &amp; Spill-Proof</h3>
+          <p class="text-xs sm:text-sm text-espresso/75 mt-1.5 leading-relaxed">
+            Packed with dome/sip lids and fresh ice so your marbled layers arrive cold and mess-free.
+          </p>
+        </div>
+        <div class="bg-cream rounded-3xl p-6 border border-caramelLight shadow-cozy">
+          <div class="w-12 h-12 rounded-2xl bg-cozyYellow flex items-center justify-center text-2xl mb-4">🎀</div>
+          <h3 class="font-display font-bold text-lg text-espresso">Aesthetic Presentation</h3>
+          <p class="text-xs sm:text-sm text-espresso/75 mt-1.5 leading-relaxed">
+            Signature Little Cozy cup stickers and thoughtful packaging made to brighten your day.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="bg-espresso text-cream py-12 px-4 sm:px-6 text-center">
+    <div class="max-w-5xl mx-auto flex flex-col items-center space-y-4">
+      <div class="w-16 h-16 rounded-full bg-cozyYellow border-2 border-cozyYellowDark overflow-hidden">
+        <img src="image_d48be7.png" alt="Little Cozy Logo" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+      </div>
+      <h3 class="font-display text-2xl font-bold text-cozyYellow tracking-wide">LITTLE COZY</h3>
+      <p class="text-xs sm:text-sm text-cream/80 max-w-md">
+        Home-brewed specialty iced coffees &amp; hygienic homemade catering for intimate gatherings.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 pt-2 text-xs font-bold">
+        <a href="https://instagram.com/little_cozy_123" target="_blank" rel="noopener noreferrer" class="bg-cozyYellow text-espresso px-4 py-2 rounded-full hover:bg-cozyYellowDark transition">
+          📸 Follow @little_cozy_123
+        </a>
+        <button type="button" onclick="openCheckoutModal()" class="bg-espressoDeep text-cozyYellow border border-cozyYellow/30 px-4 py-2 rounded-full hover:border-cozyYellow transition cursor-pointer">
+          🧋 View Your Order
+        </button>
+      </div>
+      <p id="footer-delivery-info" class="text-[11px] text-cream/55 pt-3">
+        Delivering fresh across our town &amp; nearby areas • DM @little_cozy_123 or order via WhatsApp
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING BOTTOM CART BAR
+       ========================================================= -->
+  <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 z-40 max-w-xl mx-auto transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
+    <div class="bg-espresso text-cream rounded-2xl p-3.5 sm:px-5 shadow-cozy-lg border-2 border-cozyYellow/40 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span id="float-count" class="bg-cozyYellow text-espresso font-display font-bold text-sm w-8 h-8 rounded-xl flex items-center justify-center">
+          0
+        </span>
+        <div>
+          <span class="text-xs text-cream/75 block">Your Little Cozy Order</span>
+          <span id="float-total" class="font-display font-bold text-base sm:text-lg text-cozyYellow">Rs. 0/-</span>
+        </div>
+      </div>
+      <button type="button" onclick="openCheckoutModal()" class="bg-cozyYellow hover:bg-cozyYellowDark text-espresso font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition cursor-pointer">
+        Checkout →
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DRINK CUSTOMIZER MODAL
+       ========================================================= -->
+  <div id="customizer-modal" class="fixed inset-0 z-50 hidden bg-espressoDeep/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream rounded-3xl max-w-md w-full p-6 border-2 border-caramelLight shadow-cozy-lg">
+      <div class="flex items-start justify-between pb-3 border-b border-caramelLight">
+        <div>
+          <span id="cust-modal-badge" class="text-[10px] font-extrabold uppercase tracking-wider text-caramel block">Customize Drink</span>
+          <h3 id="cust-modal-title" class="font-display text-2xl font-bold text-espresso">Iced Spanish Latte</h3>
+        </div>
+        <button type="button" onclick="closeCustomizerModal()" class="w-8 h-8 rounded-full bg-linen text-espresso font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-4 mt-4 text-sm">
+        <!-- Sweetness -->
+        <div>
+          <label class="block text-xs font-bold uppercase text-espresso/75 mb-1.5">Sweetness Level</label>
+          <div class="grid grid-cols-3 gap-2" id="modal-sweet-group">
+            <button type="button" onclick="selectModalChip('sweet', 'Regular Sweet')" class="modal-sweet-btn py-2 rounded-xl text-xs font-bold border border-espresso bg-espresso text-cozyYellow cursor-pointer">Regular</button>
+            <button type="button" onclick="selectModalChip('sweet', 'Less Sweet')" class="modal-sweet-btn py-2 rounded-xl text-xs font-bold border border-caramelLight bg-linen text-espresso cursor-pointer">Less Sweet</button>
+            <button type="button" onclick="selectModalChip('sweet', 'Extra Sweet')" class="modal-sweet-btn py-2 rounded-xl text-xs font-bold border border-caramelLight bg-linen text-espresso cursor-pointer">Extra Sweet</button>
+          </div>
+        </div>
+
+        <!-- Milk Option -->
+        <div>
+          <label class="block text-xs font-bold uppercase text-espresso/75 mb-1.5">Milk Option</label>
+          <div class="grid grid-cols-3 gap-2" id="modal-milk-group">
+            <button type="button" onclick="selectModalChip('milk', 'Regular Milk')" class="modal-milk-btn py-2 rounded-xl text-xs font-bold border border-espresso bg-espresso text-cozyYellow cursor-pointer">Regular</button>
+            <button type="button" onclick="selectModalChip('milk', 'Low-Fat Milk')" class="modal-milk-btn py-2 rounded-xl text-xs font-bold border border-caramelLight bg-linen text-espresso cursor-pointer">Low-Fat</button>
+            <button type="button" onclick="selectModalChip('milk', 'Oat Milk')" class="modal-milk-btn py-2 rounded-xl text-xs font-bold border border-caramelLight bg-linen text-espresso cursor-pointer">Oat Milk</button>
+          </div>
+        </div>
+
+        <!-- Ice Level -->
+        <div>
+          <label class="block text-xs font-bold uppercase text-espresso/75 mb-1.5">Ice Level</label>
+          <div class="grid grid-cols-3 gap-2" id="modal-ice-group">
+            <button type="button" onclick="selectModalChip('ice', 'Regular Ice')" class="modal-ice-btn py-2 rounded-xl text-xs font-bold border border-espresso bg-espresso text-cozyYellow cursor-pointer">Regular</button>
+            <button type="button" onclick="selectModalChip('ice', 'Less Ice')" class="modal-ice-btn py-2 rounded-xl text-xs font-bold border border-caramelLight bg-linen text-espresso cursor-pointer">Less Ice</button>
+            <button type="button" onclick="selectModalChip('ice', 'Extra Ice')" class="modal-ice-btn py-2 rounded-xl text-xs font-bold border border-caramelLight bg-linen text-espresso cursor-pointer">Extra Ice</button>
+          </div>
+        </div>
+
+        <!-- Extra Espresso Shot -->
+        <label class="flex items-center justify-between bg-linen p-3.5 rounded-2xl border border-caramelLight cursor-pointer">
+          <div>
+            <span class="font-bold text-espresso block">Extra Espresso Shot ⚡</span>
+            <span class="text-xs text-espresso/70">Add an extra rich espresso boost</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-caramel">+Rs. 100</span>
+            <input type="checkbox" id="modal-extra-shot" onchange="updateModalLivePrice()" class="w-4 h-4 accent-espresso cursor-pointer" />
+          </div>
+        </label>
+      </div>
+
+      <button type="button" onclick="confirmAddFromModal()" class="mt-5 w-full bg-espresso hover:bg-espressoDeep text-cozyYellow font-bold py-3.5 rounded-2xl shadow-cozy transition flex items-center justify-between px-5 cursor-pointer">
+        <span>+ Add to Order</span>
+        <span id="modal-live-price" class="font-display text-lg">Rs. 500/-</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CHECKOUT MODAL (WhatsApp OR Copy Receipt for Instagram DM)
+       ========================================================= -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-espressoDeep/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-cream rounded-3xl max-w-lg w-full p-6 border-2 border-caramelLight shadow-cozy-lg my-8">
+      <div class="flex items-center justify-between pb-3 border-b border-caramelLight">
+        <h3 class="font-display text-2xl font-bold text-espresso">Your Little Cozy Order</h3>
+        <button type="button" onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-linen text-espresso font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="checkout-items-list" class="py-4 space-y-2.5 max-h-60 overflow-y-auto">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Totals -->
+      <div class="bg-linen rounded-2xl p-4 border border-caramelLight space-y-1.5 text-sm">
+        <div class="flex justify-between text-espresso/80">
+          <span>Drinks Subtotal</span>
+          <span id="checkout-subtotal" class="font-bold">Rs. 0/-</span>
+        </div>
+        <div class="flex justify-between text-espresso/80">
+          <span>Delivery Fee (<span id="checkout-area-label">Local Town</span>)</span>
+          <span id="checkout-delivery" class="font-bold">Confirmed on DM/WA</span>
+        </div>
+        <div class="flex justify-between text-base font-display font-bold text-espresso pt-2 border-t border-caramelLight">
+          <span>Total Payable</span>
+          <span id="checkout-grand-total">Rs. 0/-</span>
+        </div>
+      </div>
+
+      <!-- Customer Details -->
+      <div class="space-y-3 mt-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-espresso/75 mb-1">Your Name *</label>
+          <input type="text" id="order-cust-name" placeholder="e.g., Ayesha" class="w-full px-3.5 py-2.5 rounded-xl bg-linen border border-caramelLight text-sm focus:outline-none focus:border-espresso" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-espresso/75 mb-1">Address / Town *</label>
+          <input type="text" id="order-cust-address" placeholder="House #, Street, Town Name" class="w-full px-3.5 py-2.5 rounded-xl bg-linen border border-caramelLight text-sm focus:outline-none focus:border-espresso" />
+        </div>
+      </div>
+
+      <!-- Dual Checkout Buttons: Instagram DM & WhatsApp -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+        <button type="button" onclick="placeOrderInstagram()" class="w-full bg-cozyYellow hover:bg-cozyYellowDark text-espresso font-bold py-3.5 px-4 rounded-2xl border-2 border-espresso/15 text-xs sm:text-sm transition cursor-pointer">
+          📸 Copy Receipt &amp; DM @little_cozy_123
+        </button>
+        <button type="button" onclick="placeOrderWhatsApp()" class="w-full bg-espresso hover:bg-espressoDeep text-cozyYellow font-bold py-3.5 px-4 rounded-2xl text-xs sm:text-sm transition cursor-pointer">
+          💬 Send Order on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OWNER SHOP SETTINGS MODAL
+       ========================================================= -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-espressoDeep/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream rounded-3xl max-w-md w-full p-6 border-2 border-caramelLight shadow-cozy-lg">
+      <div class="flex items-center justify-between pb-3 border-b border-caramelLight">
+        <h3 class="font-display text-xl font-bold text-espresso">Little Cozy Shop Settings</h3>
+        <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-linen text-espresso font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-espresso/70 mt-2 mb-4">
+        Save your WhatsApp number, delivery towns, and flat delivery charge in your browser.
+      </p>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-bold uppercase text-espresso/80 mb-1">WhatsApp Number (e.g., 923001234567)</label>
+          <input type="text" id="set-whatsapp" placeholder="923001234567" class="w-full px-3.5 py-2 rounded-xl bg-linen border border-caramelLight" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-espresso/80 mb-1">Delivery Towns / Areas</label>
+          <input type="text" id="set-areas" placeholder="Our Town & Nearby Blocks" class="w-full px-3.5 py-2 rounded-xl bg-linen border border-caramelLight" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-espresso/80 mb-1">Flat Delivery Fee in Rs. (0 = Confirm on chat)</label>
+          <input type="number" id="set-delivery-fee" min="0" placeholder="0" class="w-full px-3.5 py-2 rounded-xl bg-linen border border-caramelLight" />
+        </div>
+      </div>
+
+      <div class="mt-5 flex gap-3">
+        <button type="button" onclick="saveSettings()" class="flex-1 bg-espresso text-cozyYellow font-bold py-3 rounded-xl text-sm cursor-pointer">Save Settings</button>
+        <button type="button" onclick="closeSettingsModal()" class="px-4 py-3 bg-linen text-espresso font-semibold rounded-xl text-sm cursor-pointer">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+       ========================================================= -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-2">
+    <div id="toast-msg" class="bg-espresso text-cozyYellow text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-cozy-lg border border-cozyYellow/30 whitespace-nowrap">
+      Added to your cup!
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC
+       ========================================================= -->
+  <script>
+    // 1. Exact Little Cozy Menu (from image_d4972a.jpg)
+    const littleCozyMenu = [
+      {
+        id: 'spanish-latte',
+        name: 'Iced Spanish Latte',
+        price: 500,
+        badge: '🏆 #1 Best-Selling Signature',
+        description: 'Velvety espresso layered over sweet condensed milk & chilled fresh milk with marbled swirls.',
+        emoji: '🧋',
+        featured: true
+      },
+      {
+        id: 'tiramisu-latte',
+        name: 'Iced Tiramisu Latte',
+        price: 500,
+        badge: '🍰 Dessert-Inspired',
+        description: 'Creamy iced espresso infused with rich cocoa-mascarpone tiramisu notes.',
+        emoji: '🤎',
+        featured: false
+      },
+      {
+        id: 'iced-americano',
+        name: 'Iced Americano',
+        price: 400,
+        badge: '⚡ Crisp & Bold',
+        description: 'Pure double-shot espresso poured over crystal-clear ice and chilled water.',
+        emoji: '🧊',
+        featured: false
+      },
+      {
+        id: 'french-vanilla',
+        name: 'French Vanilla Latte',
+        price: 450,
+        badge: '🌼 Smooth & Aromatic',
+        description: 'Chilled espresso shaken with fragrant French vanilla and creamy cold milk.',
+        emoji: '🤍',
+        featured: false
+      },
+      {
+        id: 'classic-iced',
+        name: 'Classic Iced Coffee',
+        price: 470,
+        badge: '✨ Homemade Classic',
+        description: 'Our refreshing signature homemade iced coffee brewed smooth and balanced.',
+        emoji: '☕',
+        featured: false
+      }
+    ];
+
+    // 2. Owner Configurable Settings
+    const defaultSettings = {
+      whatsapp: '923001234567',
+      areas: 'Local Town & Nearby Areas',
+      deliveryFee: 0
+    };
+    let settings = JSON.parse(localStorage.getItem('littleCozySettings')) || { ...defaultSettings };
+
+    // 3. Cart & Modal State
+    let cart = [];
+    let activeDrink = null;
+    let modalSelections = {
+      sweet: 'Regular Sweet',
+      milk: 'Regular Milk',
+      ice: 'Regular Ice'
+    };
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenuCards();
+      applySettingsToUI();
+    });
+
+    function applySettingsToUI() {
+      document.getElementById('hero-delivery-badge').textContent = settings.areas;
+      document.getElementById('checkout-area-label').textContent = settings.areas;
+      document.getElementById('footer-delivery-info').textContent =
+        `Delivering across ${settings.areas} • DM @little_cozy_123 or order via WhatsApp`;
+    }
+
+    // Toast Notification
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2800);
+    }
+
+    // Render Menu Grid
+    function renderMenuCards() {
+      const container = document.getElementById('menu-cards-grid');
+      container.innerHTML = littleCozyMenu.map(item => `
+        <div class="bg-cream rounded-3xl p-5 border-2 ${item.featured ? 'border-caramel ring-2 ring-cozyYellow' : 'border-caramelLight'} shadow-cozy flex flex-col justify-between transition hover:-translate-y-0.5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-cozyYellow text-espresso text-[11px] font-extrabold px-3 py-1 rounded-full border border-caramelLight">
+                ${item.badge}
+              </span>
+              <span class="text-2xl">${item.emoji}</span>
+            </div>
+
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display font-bold text-xl text-espresso">${item.name}</h3>
+              <span class="font-display font-bold text-lg text-caramel whitespace-nowrap">Rs. ${item.price}/-</span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-espresso/75 mt-2 leading-relaxed">
+              ${item.description}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-caramelLight/70 flex gap-2">
+            <button type="button" onclick="quickAddMenu('${item.id}')" class="flex-1 bg-cozyYellow hover:bg-cozyYellowDark text-espresso font-bold text-xs py-3 px-3 rounded-xl border border-caramelLight transition cursor-pointer">
+              + Quick Add
+            </button>
+            <button type="button" onclick="openDrinkCustomizer('${item.id}')" class="bg-espresso hover:bg-espressoDeep text-cozyYellow font-bold text-xs py-3 px-3.5 rounded-xl transition cursor-pointer">
+              Customize
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Quick Add from Signature Section
+    function addQuickSignature() {
+      const sweet = document.getElementById('quick-sig-sweet').value;
+      const milk = document.getElementById('quick-sig-milk').value;
+      const ice = document.getElementById('quick-sig-ice').value;
+      const extraShot = document.getElementById('quick-sig-shot').checked;
+      const unitPrice = 500 + (extraShot ? 100 : 0);
+      const details = `${sweet} • ${milk} • ${ice}${extraShot ? ' • +Extra Shot' : ''}`;
+
+      addToCart({
+        key: `spanish-latte-${details}`,
+        name: 'Iced Spanish Latte',
+        details,
+        unitPrice,
+        qty: 1
+      });
+    }
+
+    // Quick Add Default Drink
+    function quickAddMenu(id) {
+      const drink = littleCozyMenu.find(d => d.id === id);
+      if (!drink) return;
+      const details = 'Regular Sweet • Regular Milk • Regular Ice';
+      addToCart({
+        key: `${drink.id}-${details}`,
+        name: drink.name,
+        details,
+        unitPrice: drink.price,
+        qty: 1
+      });
+    }
+
+    // Customizer Modal Functions
+    function openDrinkCustomizer(id) {
+      activeDrink = littleCozyMenu.find(d => d.id === id);
+      if (!activeDrink) return;
+
+      modalSelections = {
+        sweet: 'Regular Sweet',
+        milk: 'Regular Milk',
+        ice: 'Regular Ice'
+      };
+      document.getElementById('modal-extra-shot').checked = false;
+      document.getElementById('cust-modal-badge').textContent = activeDrink.badge;
+      document.getElementById('cust-modal-title').textContent = activeDrink.name;
+
+      refreshModalChips();
+      updateModalLivePrice();
+      document.getElementById('customizer-modal').classList.remove('hidden');
+    }
+
+    function closeCustomizerModal() {
+      document.getElementById('customizer-modal').classList.add('hidden');
+    }
+
+    function selectModalChip(category, value) {
+      modalSelections[category] = value;
+      refreshModalChips();
+    }
+
+    function refreshModalChips() {
+      document.querySelectorAll('.modal-sweet-btn').forEach(btn => {
+        const label = btn.textContent === 'Regular' ? 'Regular Sweet' : btn.textContent;
+        btn.className = label === modalSelections.sweet
+          ? 'modal-sweet-btn py-2 rounded-xl text-xs font-bold border border-espresso bg-espresso text-cozyYellow cursor-pointer'
+          : 'modal-sweet-btn py-2 rounded-xl text-xs font-bold border border-caramelLight bg-linen text-espresso cursor-pointer';
+      });
+      document.querySelectorAll('.modal-milk-btn').forEach(btn => {
+        const label = btn.textContent === 'Regular' ? 'Regular Milk' : btn.textContent;
+        btn.className = label === modalSelections.milk
+          ? 'modal-milk-btn py-2 rounded-xl text-xs font-bold border border-espresso bg-espresso text-cozyYellow cursor-pointer'
+          : 'modal-milk-btn py-2 rounded-xl text-xs font-bold border border-caramelLight bg-linen text-espresso cursor-pointer';
+      });
+      document.querySelectorAll('.modal-ice-btn').forEach(btn => {
+        const label = btn.textContent === 'Regular' ? 'Regular Ice' : btn.textContent;
+        btn.className = label === modalSelections.ice
+          ? 'modal-ice-btn py-2 rounded-xl text-xs font-bold border border-espresso bg-espresso text-cozyYellow cursor-pointer'
+          : 'modal-ice-btn py-2 rounded-xl text-xs font-bold border border-caramelLight bg-linen text-espresso cursor-pointer';
+      });
+    }
+
+    function updateModalLivePrice() {
+      if (!activeDrink) return;
+      const extra = document.getElementById('modal-extra-shot').checked ? 100 : 0;
+      document.getElementById('modal-live-price').textContent = `Rs. ${activeDrink.price + extra}/-`;
+    }
+
+    function confirmAddFromModal() {
+      if (!activeDrink) return;
+      const extra = document.getElementById('modal-extra-shot').checked;
+      const unitPrice = activeDrink.price + (extra ? 100 : 0);
+      const details = `${modalSelections.sweet} • ${modalSelections.milk} • ${modalSelections.ice}${extra ? ' • +Extra Shot' : ''}`;
+
+      addToCart({
+        key: `${activeDrink.id}-${details}`,
+        name: activeDrink.name,
+        details,
+        unitPrice,
+        qty: 1
+      });
+      closeCustomizerModal();
+    }
+
+    // Cart State Operations
+    function addToCart(item) {
+      const existing = cart.find(c => c.key === item.key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push(item);
+      }
+      updateCartUI();
+      showToast(`🧋 Added ${item.name} to your cup!`);
+    }
+
+    function updateItemQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+      renderCheckoutItems();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+
+      document.getElementById('header-cart-badge').textContent = totalQty;
+      document.getElementById('float-count').textContent = totalQty;
+      document.getElementById('float-total').textContent = `Rs. ${subtotal}/-`;
+
+      const bar = document.getElementById('floating-cart-bar');
+      if (totalQty > 0) {
+        bar.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+        bar.classList.add('translate-y-0', 'opacity-100');
+      } else {
+        bar.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+        bar.classList.remove('translate-y-0', 'opacity-100');
+      }
+    }
+
+    // Checkout Modal
+    function openCheckoutModal() {
+      renderCheckoutItems();
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    }
+
+    function renderCheckoutItems() {
+      const list = document.getElementById('checkout-items-list');
+      const subtotal = cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+      const deliv = Number(settings.deliveryFee) || 0;
+      const grandTotal = subtotal + (cart.length > 0 ? deliv : 0);
+
+      document.getElementById('checkout-subtotal').textContent = `Rs. ${subtotal}/-`;
+      document.getElementById('checkout-delivery').textContent = deliv > 0 ? `Rs. ${deliv}/-` : 'Confirmed on DM/WA';
+      document.getElementById('checkout-grand-total').textContent = `Rs. ${grandTotal}/-`;
+
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 bg-linen rounded-2xl border border-dashed border-caramelLight">
+            <p class="font-bold text-sm text-espresso">Your cup carrier is empty!</p>
+            <p class="text-xs text-espresso/65 mt-1">Pick an iced coffee from the menu to start your order.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center justify-between gap-3 bg-linen p-3 rounded-2xl border border-caramelLight">
+          <div class="min-w-0">
+            <h4 class="font-bold text-sm text-espresso truncate">${item.name}</h4>
+            <p class="text-[11px] text-espresso/70">${item.details}</p>
+            <span class="text-xs font-extrabold text-caramel">Rs. ${item.unitPrice * item.qty}/-</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-cream px-2 py-1 rounded-xl border border-caramelLight shrink-0">
+            <button type="button" onclick="updateItemQty(${idx}, -1)" class="w-6 h-6 font-bold text-espresso cursor-pointer">−</button>
+            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+            <button type="button" onclick="updateItemQty(${idx}, 1)" class="w-6 h-6 font-bold text-espresso cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function buildOrderReceiptText() {
+      const name = document.getElementById('order-cust-name').value.trim();
+      const address = document.getElementById('order-cust-address').value.trim();
+      const subtotal = cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+      const deliv = Number(settings.deliveryFee) || 0;
+
+      const lines = [
+        `🧋 NEW ORDER — LITTLE COZY (@little_cozy_123)`,
+        `────────────────────────`,
+        `Name: ${name}`,
+        `Address/Town: ${address}`,
+        `────────────────────────`,
+        `Order Items:`
+      ];
+
+      cart.forEach((item, i) => {
+        lines.push(`${i + 1}. ${item.qty}x ${item.name} (${item.details}) — Rs. ${item.unitPrice * item.qty}/-`);
+      });
+
+      lines.push(`────────────────────────`);
+      lines.push(`Subtotal: Rs. ${subtotal}/-`);
+      if (deliv > 0) {
+        lines.push(`Delivery: Rs. ${deliv}/-`);
+        lines.push(`Total: Rs. ${subtotal + deliv}/-`);
+      } else {
+        lines.push(`(Please confirm delivery charges)`);
+      }
+      return lines.join('\n');
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+
+    function placeOrderInstagram() {
+      if (cart.length === 0) {
+        showToast('Please add a drink to your order first!');
+        return;
+      }
+      const name = document.getElementById('order-cust-name').value.trim();
+      const address = document.getElementById('order-cust-address').value.trim();
+      if (!name || !address) {
+        showToast('Please enter your Name & Address first!');
+        return;
+      }
+
+      const receipt = buildOrderReceiptText();
+      copyTextToClipboard(receipt);
+      showToast('📋 Order copied! Opening @little_cozy_123...');
+      setTimeout(() => {
+        window.open('https://instagram.com/little_cozy_123', '_blank', 'noopener,noreferrer');
+      }, 600);
+    }
+
+    function placeOrderWhatsApp() {
+      if (cart.length === 0) {
+        showToast('Please add a drink to your order first!');
+        return;
+      }
+      const name = document.getElementById('order-cust-name').value.trim();
+      const address = document.getElementById('order-cust-address').value.trim();
+      if (!name || !address) {
+        showToast('Please enter your Name & Address first!');
+        return;
+      }
+
+      const receipt = buildOrderReceiptText();
+      const phone = settings.whatsapp.replace(/\D/g, '');
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(receipt)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Event Catering Submission
+    function submitCateringInquiry(channel) {
+      const name = document.getElementById('cat-name').value.trim();
+      const occasion = document.getElementById('cat-occasion').value;
+      const date = document.getElementById('cat-date').value;
+      const guests = document.getElementById('cat-guests').value;
+      const selectedItems = Array.from(document.querySelectorAll('.cat-menu-chk:checked')).map(c => c.value);
+
+      if (!name || !date) {
+        showToast('Please enter your name & event date!');
+        return;
+      }
+
+      const msg = [
+        `🕯️ EVENT CATERING INQUIRY — LITTLE COZY`,
+        `────────────────────────`,
+        `Name: ${name}`,
+        `Occasion: ${occasion}`,
+        `Event Date: ${date}`,
+        `Guests: ${guests}`,
+        `Menu Preferences: ${selectedItems.join(', ') || 'Custom Menu'}`,
+        `────────────────────────`,
+        `Hi @little_cozy_123! Is this date available for catering?`
+      ].join('\n');
+
+      if (channel === 'instagram') {
+        copyTextToClipboard(msg);
+        showToast('📋 Event inquiry copied! Opening @little_cozy_123...');
+        setTimeout(() => {
+          window.open('https://instagram.com/little_cozy_123', '_blank', 'noopener,noreferrer');
+        }, 600);
+      } else {
+        const phone = settings.whatsapp.replace(/\D/g, '');
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    // Owner Settings Modal
+    function openSettingsModal() {
+      document.getElementById('set-whatsapp').value = settings.whatsapp;
+      document.getElementById('set-areas').value = settings.areas;
+      document.getElementById('set-delivery-fee').value = settings.deliveryFee;
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    function saveSettings() {
+      settings.whatsapp = document.getElementById('set-whatsapp').value.trim() || defaultSettings.whatsapp;
+      settings.areas = document.getElementById('set-areas').value.trim() || defaultSettings.areas;
+      settings.deliveryFee = Number(document.getElementById('set-delivery-fee').value) || 0;
+
+      localStorage.setItem('littleCozySettings', JSON.stringify(settings));
+      applySettingsToUI();
+      closeSettingsModal();
+      showToast('✅ Little Cozy settings saved!');
+    }
+  </script>
+</body>
+</html>
